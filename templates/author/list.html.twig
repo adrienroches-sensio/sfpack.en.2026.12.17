@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{%- block title -%}
+    Books - Community Library
+{%- endblock -%}
+
+{% block body %}
+    {% for author in authors %}
+        <h3>{{ author.name }}</h3>
+        <p>{{ author.books|length }} books in the catalog</p>
+
+        <a href="{{ path('app_authors_show', {id: author.id}) }}">See details</a>
+    {% endfor %}
+{% endblock %}
