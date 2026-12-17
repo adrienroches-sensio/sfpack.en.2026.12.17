@@ -22,6 +22,9 @@
                 <a href="{{ path('app_about') }}">About</a>
                 <a href="{{ path('app_books_list') }}">Books</a>
                 <a href="{{ path('app_contact') }}">Contact</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('admin_book_index') }}">[Admin] Books</a>
+                {% endif %}
 
                 <div class="user-menu">
                     {% if is_granted('IS_AUTHENTICATED') %}

@@ -7,7 +7,7 @@
     <div class="admin-page">
         <header class="admin-header">
             <h1>Manage books</h1>
-            <a href="{{ path('app_admin_book_new') }}" class="btn">+ New book</a>
+            <a href="{{ path('app_books_admin_create') }}" class="btn">+ New book</a>
         </header>
 
         <table class="admin-table">
@@ -26,7 +26,7 @@
                         <td>{{ book.authors|map(a => a.name)|join(', ') }}</td>
                         <td>{{ book.isbn }}</td>
                         <td class="admin-table-actions">
-                            <a href="{{ path('app_admin_book_edit', {id: book.id}) }}"
+                            <a href="{{ path('app_books_admin_edit', {id: book.id}) }}"
                                class="btn btn-outline-secondary">Edit</a>
                         </td>
                     </tr>
