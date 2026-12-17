@@ -6,6 +6,7 @@ use App\Entity\Genre;
 use App\Factory\AuthorFactory;
 use App\Factory\BookFactory;
 use App\Factory\GenreFactory;
+use App\Factory\UserFactory;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
@@ -14,6 +15,9 @@ final class LibraryCatalogStory extends Story
 {
     public function build(): void
     {
+        UserFactory::createReader();
+        UserFactory::createAdmin();
+
         $books = [
             [
                 'title' => 'The Lord of the Rings',

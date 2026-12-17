@@ -12,3 +12,10 @@ $ symfony console doctrine:migration:migrate --no-interaction --allow-no-migrati
 $ symfony console foundry:load-fixtures catalog --no-interaction
 $ symfony serve
 ```
+
+# Users
+
+| username | password | roles        |
+|----------|----------|--------------|
+| reader     | reader     | -            |
+| admin    | admin    | `ROLE_ADMIN` |
