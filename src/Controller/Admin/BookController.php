@@ -12,6 +12,20 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class BookController extends AbstractController
 {
+    #[Route(
+        path: '/admin/books',
+        name: 'admin_book_index',
+        methods: ['GET'],
+    )]
+    public function index(BookRepository $bookRepository): Response
+    {
+        $books = $bookRepository->retrieveAllBooks();
+
+        return $this->render('admin/book/index.html.twig', [
+            'books' => $books,
+        ]);
+    }
+
     #[Route('/admin/book/new', name: 'app_books_admin_create', methods: ['GET', 'POST'])]
     #[Route('/admin/book/{id}/edit', name: 'app_books_admin_edit', methods: ['GET', 'POST'])]
     public function newOrEdit(
