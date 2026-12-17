@@ -14,7 +14,7 @@ final class BookController extends AbstractController
 {
     #[Route('/admin/book/new', name: 'app_books_admin_create', methods: ['GET', 'POST'])]
     #[Route('/admin/book/{id}/edit', name: 'app_books_admin_edit', methods: ['GET', 'POST'])]
-    public function new(
+    public function newOrEdit(
         Request $request,
         BookRepository $bookRepository,
         ?Book $book = null,
@@ -32,7 +32,7 @@ final class BookController extends AbstractController
             return $this->redirectToRoute('app_books_list');
         }
 
-        return $this->render('admin/book/index.html.twig', [
+        return $this->render('admin/book/new_or_edit.html.twig', [
             'form' => $form,
         ]);
     }

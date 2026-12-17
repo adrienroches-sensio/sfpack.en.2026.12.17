@@ -1,19 +1,37 @@
+{# templates/admin/books/index.html.twig #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Creating or Editing a book{% endblock %}
+{% block title %}Manage books — Community Library{% endblock %}
 
 {% block body %}
-    {{ form_start(form) }}
-        {{ form_row(form.title) }}
-        {{ form_row(form.isbn) }}
-        {{ form_row(form.summary) }}
-        {{ form_row(form.publicationDate) }}
-        {{ form_row(form.available) }}
-        {{ form_row(form.language) }}
-        {{ form_row(form.coverUrl) }}
-        {{ form_row(form.authors) }}
-        {{ form_row(form.genres) }}
+    <div class="admin-page">
+        <header class="admin-header">
+            <h1>Manage books</h1>
+            <a href="{{ path('app_admin_book_new') }}" class="btn">+ New book</a>
+        </header>
 
-        <button type="submit">Save</button>
-    {{ form_end(form) }}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th class="admin-table-actions"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                    <tr>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.authors|map(a => a.name)|join(', ') }}</td>
+                        <td>{{ book.isbn }}</td>
+                        <td class="admin-table-actions">
+                            <a href="{{ path('app_admin_book_edit', {id: book.id}) }}"
+                               class="btn btn-outline-secondary">Edit</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
